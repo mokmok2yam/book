@@ -1,21 +1,19 @@
 package com.back.Entity;
 
 import jakarta.persistence.*;
-
-import java.time.LocalDateTime;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 @Entity
 public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    private Integer score;
-
+    @Column(nullable = false)
     private String content;
-
-    private LocalDateTime localDateTime;
-
+    @Min(1)
+    @Max(5)
+    private Integer rating;
     @ManyToOne(
             fetch = FetchType.LAZY
     )
