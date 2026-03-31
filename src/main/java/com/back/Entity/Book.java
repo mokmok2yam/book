@@ -33,10 +33,21 @@ public class Book {
     private List<Review> reviews=new ArrayList<>();
 
     @Builder
-    public Book(String title, String author, Integer price, String isbn) {
+    public Book(Long id, String title, String author, Integer price, String isbn) {
+        this.id = id;
         this.title = title;
         this.author = author;
         this.price = price;
         this.isbn = isbn;
+    }
+
+    public double reviewAvg() {
+        if(this.reviews.isEmpty()){
+            return 0.0;
+        }
+        return this.reviews.stream()
+                .mapToInt(Review::getRating)
+                .average()
+                .orElse(0.0);
     }
 }

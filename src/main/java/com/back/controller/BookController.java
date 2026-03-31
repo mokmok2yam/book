@@ -1,25 +1,29 @@
 package com.back.controller;
 
 import com.back.Dto.BookDto;
+import com.back.Dto.BookListRes;
 import com.back.Dto.BookReq;
 import com.back.service.BookService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/books")
 @RequiredArgsConstructor
 public class BookController {
-    private BookService bookService;
-    @GetMapping()
+    private final BookService bookService;
+    @PostMapping()
     public ResponseEntity<BookDto> postBook(@RequestBody BookReq req){
         BookDto book = bookService.postBook(req);
         return new ResponseEntity<>(book, HttpStatus.CREATED);
     }
-
+    //책전체보기
+    @GetMapping("/api/book")
+    public ResponseEntity<List<BookListRes>> findBooks(){
+        return new ResponseEntity<>(bookService.findBoooks(),HttpStatus.OK);
+    }
 }
