@@ -35,7 +35,7 @@ public class BookService {
         List<Book> bookList=bookRepository.findAll();
 
         return bookList.stream()
-                .map((b)->new BookListRes(b.getId(),b.getTitle(),b.getAuthor(), b.getPrice(), b.getIsbn(),b.reviewAvg()))
+                .map(BookListRes::from)
                 .toList();
     }
     public BookDto findBook(long id){
