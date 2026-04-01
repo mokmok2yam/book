@@ -44,7 +44,8 @@ public class ServiceTest {
         BookDto rst = bookService.postBook(req);
         assertThat(rst.title()).isEqualTo("제목");
         assertThat(rst.id()).isEqualTo(1L);
-
     }
+
+    
 
 }

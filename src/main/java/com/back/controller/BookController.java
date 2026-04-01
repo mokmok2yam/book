@@ -22,8 +22,16 @@ public class BookController {
         return new ResponseEntity<>(book, HttpStatus.CREATED);
     }
     //책전체보기
-    @GetMapping("/api/book")
+    @GetMapping()
     public ResponseEntity<List<BookListRes>> findBooks(){
-        return new ResponseEntity<>(bookService.findBoooks(),HttpStatus.OK);
+        return new ResponseEntity<>(bookService.findBooks(),HttpStatus.OK);
     }
+    @GetMapping("/{id}")
+    public ResponseEntity<BookDto> findBook(
+            @PathVariable long id
+    ){
+        return new ResponseEntity<>(bookService.findBook(id),HttpStatus.OK);
+    }
+
+
 }

@@ -5,6 +5,7 @@ import com.back.Dto.BookListRes;
 import com.back.Dto.BookReq;
 import com.back.Entity.Book;
 import com.back.Repository.BookRepository;
+import com.back.global.exception.BookNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,14 +30,19 @@ public class BookService {
         return BookDto.from(savedBook);
 
     }
-
     //책 다건 조회
-    public List<BookListRes> findBoooks() {
+    public List<BookListRes> findBooks() {
         List<Book> bookList=bookRepository.findAll();
 
         return bookList.stream()
                 .map((b)->new BookListRes(b.getId(),b.getTitle(),b.getAuthor(), b.getPrice(), b.getIsbn(),b.reviewAvg()))
                 .toList();
-
     }
+    public BookDto findBook(long id){
+        Book book = bookRepository.findById(id)
+                .orElseThrow(()-> new BookNotFoundException("도서를 찾을수 없습니다."));
+        return BookDto.from(book);
+    }
+
+
 }
