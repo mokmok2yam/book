@@ -48,5 +48,17 @@ public class BookService {
         return BookDto.from(book);
     }
 
+    @Transactional
+    public BookDto updateBook(long id, BookReq req) {
+        Book book = bookRepository.findById(id)
+                .orElseThrow(()->new BookNotFoundException());
+        book.updateAll(
+                req.title(),
+                req.author(),
+                req.price(),
+                req.isbn()
+        );
+        return BookDto.from(book);
 
+    }
 }

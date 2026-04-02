@@ -35,5 +35,13 @@ public class BookController {
     }
 
     //책 등록 수정하기
+    @PutMapping("/{id}")
+    public ResponseEntity<BookDto> updateBook(
+            @PathVariable long  id,
+            @RequestBody @Valid BookReq req
+    ){
+        BookDto updateBook = bookService.updateBook(id,req);
+        return new ResponseEntity<>(updateBook,HttpStatus.CREATED);
+    }
 
 }

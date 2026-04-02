@@ -50,4 +50,11 @@ public class Book {
                 .average()
                 .orElse(0.0);
     }
+    public void updateAll(String title, String author, int price, String isbn){
+        this.title=title;
+        this.author=author;
+        this.price=price;
+        this.isbn=isbn;
+
+    }
 }
