@@ -6,6 +6,7 @@ import com.back.Dto.BookReq;
 import com.back.Entity.Book;
 import com.back.Repository.BookRepository;
 import com.back.global.exception.BookNotFoundException;
+import com.back.global.exception.DuplicateIsbnException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +21,9 @@ public class BookService {
 
     @Transactional
     public BookDto postBook(BookReq req) {
+        if (bookRepository.existsByIsbn(req.isbn())) {
+            throw new DuplicateIsbnException();
+        }
         Book book = Book.builder()
                 .title(req.title())
                 .author(req.author())
@@ -40,7 +44,7 @@ public class BookService {
     }
     public BookDto findBook(long id){
         Book book = bookRepository.findById(id)
-                .orElseThrow(()-> new BookNotFoundException("도서를 찾을수 없습니다."));
+                .orElseThrow(()-> new BookNotFoundException());
         return BookDto.from(book);
     }
 

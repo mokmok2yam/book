@@ -4,6 +4,7 @@ import com.back.Dto.BookDto;
 import com.back.Dto.BookListRes;
 import com.back.Dto.BookReq;
 import com.back.service.BookService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +18,7 @@ import java.util.List;
 public class BookController {
     private final BookService bookService;
     @PostMapping()
-    public ResponseEntity<BookDto> postBook(@RequestBody BookReq req){
+    public ResponseEntity<BookDto> postBook(@RequestBody @Valid BookReq req){
         BookDto book = bookService.postBook(req);
         return new ResponseEntity<>(book, HttpStatus.CREATED);
     }
@@ -33,5 +34,6 @@ public class BookController {
         return new ResponseEntity<>(bookService.findBook(id),HttpStatus.OK);
     }
 
+    //책 등록 수정하기
 
 }
